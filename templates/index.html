@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 400px; margin: 50px auto; padding: 20px; }
+        input { width: 100%; padding: 8px; margin: 8px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        #result { margin-top: 20px; padding: 15px; background-color: #f4f4f4; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h2>Calculator</h2>
+    <input type="number" id="numA" placeholder="Enter first number">
+    <input type="number" id="numB" placeholder="Enter second number">
+    <button onclick="calculate()">Calculate</button>
+    <div id="result"></div>
+
+    <script>
+        function calculate() {
+            const a = parseFloat(document.getElementById("numA").value);
+            const b = parseFloat(document.getElementById("numB").value);
+            fetch("/calculate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ a: a, b: b })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("result").innerHTML =
+                    "Add: " + data.add + "<br>" +
+                    "Subtract: " + data.subtract + "<br>" +
+                    "Multiply: " + data.multiply + "<br>" +
+                    "Divide: " + data.divide;
+            })
+            .catch(error => {
+                document.getElementById("result").innerHTML = "Error: " + error;
+            });
+        }
+    </script>
+</body>
+</html>
